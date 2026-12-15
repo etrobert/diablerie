@@ -1,6 +1,6 @@
 "use client";
 
-import { CSSProperties, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { shuffle } from "lodash";
 
 import { Team } from "@/data/getTeam";
@@ -14,7 +14,7 @@ const MeetTheTeam = ({ team }: { team: Team }) => {
   useEffect(() => setShuffledTeam(() => shuffle(team.items)), [team]);
 
   return (
-    <section className="grid h-full grid-rows-[auto_1fr] text-primary">
+    <section className="text-primary grid h-full grid-rows-[auto_1fr]">
       <h1
         id="meet-the-team"
         className="relative top-3 z-10 pl-4 text-4xl font-extrabold tracking-tight lg:top-8 lg:pl-8 lg:text-8xl"
@@ -23,7 +23,7 @@ const MeetTheTeam = ({ team }: { team: Team }) => {
       </h1>
       <ul
         className="grid h-full lg:grid-cols-[repeat(var(--team-size),minmax(0,1fr))] lg:grid-rows-1"
-        style={{ "--team-size": teamSize } as CSSProperties}
+        style={{ "--team-size": teamSize }}
       >
         {shuffledTeam.map((tattooer) => (
           <MeetTheTeamTattooer key={tattooer.fields.name} tattooer={tattooer} />
