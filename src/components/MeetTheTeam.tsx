@@ -7,6 +7,12 @@ import { Team } from "@/data/getTeam";
 
 import MeetTheTeamTattooer from "./MeetTheTeamTattooer";
 
+declare module "csstype" {
+  interface Properties {
+    "--team-size"?: number;
+  }
+}
+
 const MeetTheTeam = ({ team }: { team: Team }) => {
   const teamSize = team.items.length;
   const [shuffledTeam, setShuffledTeam] = useState(team.items);

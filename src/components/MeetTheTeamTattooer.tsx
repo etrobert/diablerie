@@ -13,6 +13,13 @@ import TattoosCarousel from "./TattoosCarousel";
 
 import type { Tattooer } from "@/data/getTeam";
 
+declare module "csstype" {
+  interface Properties {
+    "--strip"?: string;
+    "--column"?: string;
+  }
+}
+
 const faceCrop = (url: string, width: number, height: number) =>
   `url(https:${url}?fit=fill&f=face&w=${width}&h=${height})`;
 
