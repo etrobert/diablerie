@@ -51,14 +51,16 @@ const MeetTheTeamTattooer = ({ tattooer }: Props) => {
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 transition-opacity group-hover:opacity-100"
         />
       )}
-      <h2 className="absolute bottom-0 px-2 text-2xl font-semibold tracking-tight lg:px-4 lg:pb-2 lg:text-4xl">
-        {name}
-      </h2>
-      {instagramLink && (
-        <Link href={instagramLink}>
-          <Instagram className="absolute right-1 bottom-1 lg:right-3 lg:bottom-3 lg:h-8 lg:w-8" />
-        </Link>
-      )}
+      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-2 lg:p-4">
+        <h2 className="text-2xl leading-tight font-semibold tracking-tight lg:text-4xl landscape:max-lg:text-lg">
+          {name}
+        </h2>
+        {instagramLink && (
+          <Link href={instagramLink} className="shrink-0">
+            <Instagram className="lg:h-8 lg:w-8" />
+          </Link>
+        )}
+      </div>
     </div>
   );
 
