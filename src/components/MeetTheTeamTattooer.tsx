@@ -37,7 +37,7 @@ const MeetTheTeamTattooer = ({ tattooer }: Props) => {
     <div className={cn("relative h-full", tattoos && "group cursor-pointer")}>
       <div
         className={cn(
-          "h-full w-full bg-(image:--strip) bg-cover bg-center brightness-75 lg:bg-(image:--column)",
+          "h-full w-full bg-(image:--strip) bg-cover bg-center brightness-75 landscape:bg-(image:--column)",
           tattoos && "transition-[filter] group-hover:brightness-50",
         )}
         style={{
