@@ -14,6 +14,9 @@ import TattoosCarousel from "./TattoosCarousel";
 import type { CSSProperties } from "react";
 import type { Tattooer } from "@/data/getTeam";
 
+const faceCrop = (url: string, width: number, height: number) =>
+  `url(https:${url}?fit=fill&f=face&w=${width}&h=${height})`;
+
 type Props = {
   tattooer: Tattooer;
 };
@@ -28,10 +31,15 @@ const MeetTheTeamTattooer = ({ tattooer }: Props) => {
     <div className={cn("relative h-full", tattoos && "group cursor-pointer")}>
       <div
         className={cn(
-          "h-full w-full bg-(image:--url) bg-cover bg-center brightness-75 ",
+          "h-full w-full bg-(image:--strip) bg-cover bg-center brightness-75 lg:bg-(image:--column)",
           tattoos && "transition-[filter] group-hover:brightness-50",
         )}
-        style={{ "--url": `url(https:${coverPicture.url})` } as CSSProperties}
+        style={
+          {
+            "--strip": faceCrop(coverPicture.url, 1200, 400),
+            "--column": faceCrop(coverPicture.url, 600, 1600),
+          } as CSSProperties
+        }
       />
       {tattoos && (
         <Maximize2
