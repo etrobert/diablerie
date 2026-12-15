@@ -28,7 +28,7 @@ const MeetTheTeam = ({ team }: { team: Team }) => {
         NOTRE EQUIPE
       </h1>
       <ul
-        className="grid h-full lg:grid-cols-[repeat(var(--team-size),minmax(0,1fr))] lg:grid-rows-1"
+        className="grid h-full landscape:grid-cols-[repeat(var(--team-size),minmax(0,1fr))] landscape:grid-rows-1"
         style={{ "--team-size": teamSize }}
       >
         {shuffledTeam.map((tattooer) => (
