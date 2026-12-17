@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = localFont({
+  src: "../fonts/inter/inter-latin-wght-normal.woff2",
+  weight: "100 900",
+});
 
 const hotWinnerTeam = localFont({
   src: "../fonts/hot_winner_team/Hot-Winner-Team_DEMO.otf",
