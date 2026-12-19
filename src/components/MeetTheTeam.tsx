@@ -20,7 +20,7 @@ const MeetTheTeam = ({ team }: { team: Team }) => {
   useEffect(() => setShuffledTeam(() => shuffle(team.items)), [team]);
 
   return (
-    <section className="text-primary grid h-full grid-rows-[auto_1fr]">
+    <section className="text-primary grid h-dvh grid-rows-[auto_1fr]">
       <h1
         id="meet-the-team"
         className="relative top-3 z-10 pl-4 text-4xl font-extrabold tracking-tight lg:top-8 lg:pl-8 lg:text-8xl"
