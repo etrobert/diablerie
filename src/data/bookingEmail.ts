@@ -15,12 +15,10 @@ function smtpUrl() {
 function summary(booking: Booking, lang: Lang) {
   const text = bookingText[lang];
 
-  const flash = booking.type === "flash" ? booking : null;
   const project = booking.type === "flash" ? null : booking;
 
   const answers = [
     [text.type, text.types[booking.type]],
-    [text.flashLink, flash?.flashLink],
     [text.description, project?.description],
     [text.style, project && text.styles[project.style]],
     [text.color, project && text.colors[project.color]],

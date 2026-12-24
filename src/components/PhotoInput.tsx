@@ -36,7 +36,6 @@ type Props = {
   text: BookingText;
   multiple?: boolean;
   required?: boolean;
-  onFiles?: (files: File[]) => void;
   renderPhoto?: (file: File) => ReactNode;
 };
 
@@ -44,7 +43,6 @@ const PhotoInput = ({
   label,
   hint,
   text,
-  onFiles,
   renderPhoto = (file) => <Thumbnail file={file} />,
   ...props
 }: Props) => {
@@ -56,7 +54,6 @@ const PhotoInput = ({
     files.forEach((file) => transfer.items.add(file));
     inputRef.current!.files = transfer.files;
     setFiles(files);
-    onFiles?.(files);
   };
 
   const pick = (event: ChangeEvent<HTMLInputElement>) => {
