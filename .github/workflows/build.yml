@@ -1,0 +1,14 @@
+name: Build
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: [self-hosted, Linux]
+    steps:
+      - uses: actions/checkout@v7
+      # Next.js lints and typechecks as part of its build.
+      - run: nix build --print-build-logs
