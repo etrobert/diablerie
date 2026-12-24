@@ -47,10 +47,7 @@ const send = (message: {
   text: string;
 }) =>
   createTransport(smtpUrl()).sendMail({
-    from: {
-      name: "La Diablerie",
-      address: decodeURIComponent(new URL(smtpUrl()).username),
-    },
+    from: "La Diablerie <booking@ladiablerietattoo.com>",
     ...message,
   });
 

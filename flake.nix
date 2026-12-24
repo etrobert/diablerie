@@ -64,7 +64,7 @@
 
             environmentFile = lib.mkOption {
               type = lib.types.path;
-              description = "File setting SMTP_URL, the account that sends booking emails: smtps://user%40example.com:password@host.";
+              description = "File setting SMTP_URL, the server that sends booking emails: smtps://user:password@host.";
             };
           };
 
