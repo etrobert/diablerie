@@ -15,7 +15,7 @@ const fr = {
   coverPhoto: "Photo du tatouage existant",
   style: "Quel style ?",
   styles: {
-    fineLine: "Trait fin",
+    fineLine: "Fine line",
     blackwork: "Blackwork",
     oldSchool: "Old school",
     neoTraditional: "Néo-traditionnel",
