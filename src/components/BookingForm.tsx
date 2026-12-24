@@ -23,8 +23,8 @@ const uploadSize = (formData: FormData) =>
     0,
   );
 
-const BookingForm = () => {
-  const [lang, setLang] = useState<Lang>("fr");
+const BookingForm = ({ initialLang }: { initialLang: Lang }) => {
+  const [lang, setLang] = useState(initialLang);
   const [type, setType] = useState<Booking["type"]>();
   const [hasFlashPhoto, setHasFlashPhoto] = useState(false);
   const [budgetUnknown, setBudgetUnknown] = useState(false);

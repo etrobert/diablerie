@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 
 import BookingForm from "@/components/BookingForm";
 
@@ -8,5 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default function BookingPage() {
-  return <BookingForm />;
+  const english = headers().get("accept-language")?.startsWith("en");
+
+  return <BookingForm initialLang={english ? "en" : "fr"} />;
 }
