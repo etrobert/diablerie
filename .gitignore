@@ -37,3 +37,6 @@ next-env.d.ts
 
 # nix
 result
+
+# booking requests saved in development
+/.data/

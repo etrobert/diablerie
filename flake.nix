@@ -73,6 +73,7 @@
                 Restart = "on-failure";
                 DynamicUser = true;
                 CacheDirectory = "diablerie";
+                StateDirectory = "diablerie";
               };
             };
           };
