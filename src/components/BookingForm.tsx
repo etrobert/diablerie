@@ -11,8 +11,9 @@ import {
 } from "@/data/bookingSchema";
 import { bookingText, type Lang } from "@/data/bookingText";
 
-import { Choices, PhotoInput, TextArea, TextInput } from "./BookingFields";
-import PlacementPhoto from "./PlacementPhoto";
+import { Choices, TextArea, TextInput } from "./BookingFields";
+import MarkablePhoto from "./MarkablePhoto";
+import PhotoInput from "./PhotoInput";
 import { Button } from "./ui/button";
 
 type Status = "editing" | "sending" | "tooLarge" | "error" | "sent";
@@ -86,7 +87,10 @@ const BookingForm = ({ initialLang }: { initialLang: Lang }) => {
             name="type"
             values={BOOKING_TYPES}
             labels={text.types}
-            onChoose={setType}
+            onChoose={(type) => {
+              setType(type);
+              setHasFlashPhoto(false);
+            }}
             className="sm:grid-cols-3"
           />
 
@@ -101,9 +105,8 @@ const BookingForm = ({ initialLang }: { initialLang: Lang }) => {
               <PhotoInput
                 name="flashPhoto"
                 label={text.flashPhoto}
-                onChange={(event) =>
-                  setHasFlashPhoto(event.target.files!.length > 0)
-                }
+                text={text}
+                onFiles={(files) => setHasFlashPhoto(files.length > 0)}
               />
             </>
           )}
@@ -120,6 +123,7 @@ const BookingForm = ({ initialLang }: { initialLang: Lang }) => {
                 <PhotoInput
                   name="coverPhoto"
                   label={text.coverPhoto}
+                  text={text}
                   required
                 />
               )}
@@ -137,24 +141,27 @@ const BookingForm = ({ initialLang }: { initialLang: Lang }) => {
                 labels={text.colors}
                 className="grid-cols-2"
               />
-              <div className="space-y-2">
-                <PhotoInput
-                  name="reference"
-                  label={text.reference}
-                  multiple
-                  required
-                />
-                <p className="text-muted-foreground">{text.referenceHelp}</p>
-              </div>
+              <PhotoInput
+                name="reference"
+                label={text.reference}
+                text={text}
+                multiple
+                required
+              />
             </>
           )}
 
           {type && (
             <>
               <TextInput name="placement" label={text.placement} required />
-              <PlacementPhoto
+              <PhotoInput
+                name="placementPhoto"
+                label={text.placementPhoto}
+                hint={text.optional}
                 text={text}
-                onMark={(blob) => (marked.current = blob)}
+                renderPhoto={(file) => (
+                  <MarkablePhoto file={file} text={text} marked={marked} />
+                )}
               />
               <TextInput name="size" label={text.size} hint={text.optional} />
               <div className="space-y-2">

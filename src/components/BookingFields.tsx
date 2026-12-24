@@ -1,6 +1,5 @@
 import type { ComponentProps } from "react";
 
-import { PHOTO_EXTENSIONS } from "@/data/bookingSchema";
 import { cn } from "@/lib/utils";
 
 const inputClass =
@@ -8,7 +7,7 @@ const inputClass =
 
 type LabelProps = { label: string; hint?: string };
 
-const LabelText = ({ label, hint }: LabelProps) => (
+export const LabelText = ({ label, hint }: LabelProps) => (
   <span className="block text-lg font-semibold">
     {label}
     {hint && (
@@ -40,14 +39,6 @@ export const TextArea = ({
     <LabelText label={label} hint={hint} />
     <textarea className={inputClass} {...props} />
   </label>
-);
-
-export const PhotoInput = (props: ComponentProps<typeof TextInput>) => (
-  <TextInput
-    type="file"
-    accept={Object.keys(PHOTO_EXTENSIONS).join()}
-    {...props}
-  />
 );
 
 type ChoicesProps<Value extends string> = {
