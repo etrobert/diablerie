@@ -17,6 +17,7 @@ export const photoPath = (id: string, photo: string) =>
 async function savePhotos(id: string, booking: Booking) {
   await mkdir(photoPath(id, ""), { recursive: true });
 
+  const saved: string[] = [];
   for (const [field, files] of Object.entries(booking)) {
     if (!Array.isArray(files)) continue;
     for (const [index, file] of files.entries()) {
@@ -25,8 +26,10 @@ async function savePhotos(id: string, booking: Booking) {
         photoPath(id, name),
         Buffer.from(await file.arrayBuffer()),
       );
+      saved.push(`${id}/${name}`);
     }
   }
+  return saved;
 }
 
 function saveRow(id: string, booking: Booking) {
@@ -90,6 +93,7 @@ function saveRow(id: string, booking: Booking) {
 export async function saveBooking(booking: Booking) {
   // Photo links rely on this being unguessable.
   const id = randomBytes(16).toString("hex");
-  await savePhotos(id, booking);
+  const photos = await savePhotos(id, booking);
   saveRow(id, booking);
+  return photos;
 }

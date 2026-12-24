@@ -61,6 +61,11 @@
               default = 3000;
               description = "Port the website listens on, on every interface.";
             };
+
+            environmentFile = lib.mkOption {
+              type = lib.types.path;
+              description = "File setting SMTP_URL, the server that sends booking emails: smtps://user:password@host.";
+            };
           };
 
           config = lib.mkIf cfg.enable {
@@ -70,6 +75,7 @@
               environment.PORT = toString cfg.port;
               serviceConfig = {
                 ExecStart = "${self.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/diablerie";
+                EnvironmentFile = cfg.environmentFile;
                 Restart = "on-failure";
                 DynamicUser = true;
                 CacheDirectory = "diablerie";

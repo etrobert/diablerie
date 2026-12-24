@@ -50,6 +50,7 @@ const fr = {
   error:
     "Ta demande n'est pas partie. Ton formulaire est toujours rempli : réessaie dans un instant.",
   sent: "Ratboi a bien reçu ta demande, il te répond d'ici quelques jours.",
+  emailSubject: "Ta demande de tatouage",
 };
 
 export type BookingText = typeof fr;
@@ -106,6 +107,7 @@ const en: BookingText = {
   error:
     "Your request was not sent. Your form is still filled in: try again in a moment.",
   sent: "Ratboi has received your request and will reply within a few days.",
+  emailSubject: "Your tattoo request",
 };
 
 export const bookingText = { fr, en };
