@@ -49,7 +49,7 @@ const fr = {
   tooLarge: "Tes photos dépassent 100 Mo au total. Retires-en quelques-unes.",
   error:
     "Ta demande n'est pas partie. Ton formulaire est toujours rempli : réessaie dans un instant.",
-  sent: "Ratboi a bien reçu ta demande, il te répond d'ici quelques jours.",
+  sent: "Ratboi a bien reçu ta demande, il te répond sous 3 à 5 jours.",
   emailSubject: "Ta demande de tatouage",
 };
 
@@ -106,7 +106,7 @@ const en: BookingText = {
   tooLarge: "Your photos are over 100 MB in total. Remove a few.",
   error:
     "Your request was not sent. Your form is still filled in: try again in a moment.",
-  sent: "Ratboi has received your request and will reply within a few days.",
+  sent: "Ratboi has received your request and will reply in 3 to 5 days.",
   emailSubject: "Your tattoo request",
 };
 
