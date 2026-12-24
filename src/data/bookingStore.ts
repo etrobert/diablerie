@@ -43,7 +43,6 @@ function saveRow(id: string, booking: Booking) {
         created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
         lang TEXT NOT NULL,
         type TEXT NOT NULL,
-        flash_link TEXT,
         description TEXT,
         style TEXT,
         color TEXT,
@@ -60,10 +59,10 @@ function saveRow(id: string, booking: Booking) {
     db.prepare(
       /* sql */ `
       INSERT INTO bookings (
-        id, lang, type, flash_link, description, style, color, placement, size,
+        id, lang, type, description, style, color, placement, size,
         budget, availability, first_tattoo, first_name, email, instagram
       ) VALUES (
-        :id, :lang, :type, :flashLink, :description, :style, :color, :placement,
+        :id, :lang, :type, :description, :style, :color, :placement,
         :size, :budget, :availability, :firstTattoo, :firstName, :email,
         :instagram
       )
@@ -72,7 +71,6 @@ function saveRow(id: string, booking: Booking) {
       id,
       lang: booking.lang,
       type: booking.type,
-      flashLink: booking.type === "flash" ? booking.flashLink : null,
       description: project?.description ?? null,
       style: project?.style ?? null,
       color: project?.color ?? null,

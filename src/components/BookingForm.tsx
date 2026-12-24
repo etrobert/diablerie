@@ -27,7 +27,6 @@ const uploadSize = (formData: FormData) =>
 const BookingForm = ({ initialLang }: { initialLang: Lang }) => {
   const [lang, setLang] = useState(initialLang);
   const [type, setType] = useState<Booking["type"]>();
-  const [hasFlashPhoto, setHasFlashPhoto] = useState(false);
   const [budgetUnknown, setBudgetUnknown] = useState(false);
   const [status, setStatus] = useState<Status>("editing");
   const marked = useRef<Blob | null>(null);
@@ -87,28 +86,17 @@ const BookingForm = ({ initialLang }: { initialLang: Lang }) => {
             name="type"
             values={BOOKING_TYPES}
             labels={text.types}
-            onChoose={(type) => {
-              setType(type);
-              setHasFlashPhoto(false);
-            }}
+            onChoose={setType}
             className="sm:grid-cols-3"
           />
 
           {type === "flash" && (
-            <>
-              <TextInput
-                name="flashLink"
-                type="url"
-                label={text.flashLink}
-                required={!hasFlashPhoto}
-              />
-              <PhotoInput
-                name="flashPhoto"
-                label={text.flashPhoto}
-                text={text}
-                onFiles={(files) => setHasFlashPhoto(files.length > 0)}
-              />
-            </>
+            <PhotoInput
+              name="flashPhoto"
+              label={text.flashPhoto}
+              text={text}
+              required
+            />
           )}
 
           {(type === "custom" || type === "cover") && (

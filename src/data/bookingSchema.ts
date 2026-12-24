@@ -61,29 +61,20 @@ const project = {
   reference: photos.min(1),
 };
 
-const bookingSchema = z
-  .discriminatedUnion("type", [
-    z.object({
-      type: z.literal("flash"),
-      ...common,
-      flashLink: optionalText,
-      flashPhoto: photos.max(1),
-    }),
-    z.object({ type: z.literal("custom"), ...common, ...project }),
-    z.object({
-      type: z.literal("cover"),
-      ...common,
-      ...project,
-      coverPhoto: photos.length(1),
-    }),
-  ])
-  .refine(
-    (booking) =>
-      booking.type !== "flash" ||
-      booking.flashLink !== null ||
-      booking.flashPhoto.length > 0,
-  );
-
+const bookingSchema = z.discriminatedUnion("type", [
+  z.object({
+    type: z.literal("flash"),
+    ...common,
+    flashPhoto: photos.length(1),
+  }),
+  z.object({ type: z.literal("custom"), ...common, ...project }),
+  z.object({
+    type: z.literal("cover"),
+    ...common,
+    ...project,
+    coverPhoto: photos.length(1),
+  }),
+]);
 export type Booking = z.infer<typeof bookingSchema>;
 
 const PHOTO_FIELDS = [
