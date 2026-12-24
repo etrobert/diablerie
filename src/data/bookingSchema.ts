@@ -43,7 +43,8 @@ const common = {
   placement: text,
   placementPhoto: photos.max(1),
   placementMarked: photos.max(1),
-  size: text,
+  // Empty rather than null: the database column is NOT NULL.
+  size: z.string().trim().max(5000),
   budget: optionalText,
   availability: optionalText,
   firstTattoo: z.enum(["yes", "no"]),

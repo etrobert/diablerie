@@ -156,7 +156,7 @@ const BookingForm = ({ initialLang }: { initialLang: Lang }) => {
                 text={text}
                 onMark={(blob) => (marked.current = blob)}
               />
-              <TextInput name="size" label={text.size} required />
+              <TextInput name="size" label={text.size} hint={text.optional} />
               <div className="space-y-2">
                 <TextInput
                   name="budget"
