@@ -83,7 +83,9 @@ const PHOTO_FIELDS = [
   "placementMarked",
   "reference",
   "coverPhoto",
-];
+] as const;
+
+export type PhotoField = (typeof PHOTO_FIELDS)[number];
 
 export function parseBooking(formData: FormData) {
   // Browsers submit an empty file input as a zero-byte file.

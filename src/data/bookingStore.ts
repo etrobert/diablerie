@@ -3,7 +3,11 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
-import { PHOTO_EXTENSIONS, type Booking } from "./bookingSchema";
+import {
+  PHOTO_EXTENSIONS,
+  type Booking,
+  type PhotoField,
+} from "./bookingSchema";
 
 function stateDirectory() {
   const directory = process.env.STATE_DIRECTORY;
@@ -14,10 +18,12 @@ function stateDirectory() {
 export const photoPath = (id: string, photo: string) =>
   path.join(stateDirectory(), "photos", id, photo);
 
+export type SavedPhoto = { field: PhotoField; path: string; file: File };
+
 async function savePhotos(id: string, booking: Booking) {
   await mkdir(photoPath(id, ""), { recursive: true });
 
-  const saved: string[] = [];
+  const saved: SavedPhoto[] = [];
   for (const [field, files] of Object.entries(booking)) {
     if (!Array.isArray(files)) continue;
     for (const [index, file] of files.entries()) {
@@ -26,7 +32,7 @@ async function savePhotos(id: string, booking: Booking) {
         photoPath(id, name),
         Buffer.from(await file.arrayBuffer()),
       );
-      saved.push(`${id}/${name}`);
+      saved.push({ field: field as PhotoField, path: `${id}/${name}`, file });
     }
   }
   return saved;
