@@ -1,6 +1,8 @@
-import { createTransport } from "nodemailer";
+import { createTransport, type SendMailOptions } from "nodemailer";
+import sharp from "sharp";
 
 import type { Booking } from "./bookingSchema";
+import type { SavedPhoto } from "./bookingStore";
 import { bookingText, type Lang } from "./bookingText";
 
 const RATBOI = "ratboi.tattoo@gmail.com";
@@ -38,18 +40,36 @@ function summary(booking: Booking, lang: Lang) {
     .join("\n\n");
 }
 
-const send = (message: {
-  to: string;
-  replyTo: string;
-  subject: string;
-  text: string;
-}) =>
+const send = (message: SendMailOptions) =>
   createTransport(smtpUrl()).sendMail({
     from: "La Diablerie <booking@ladiablerietattoo.com>",
     ...message,
   });
 
-export const notifyRatboi = (booking: Booking, photos: string[]) =>
+const escapeHtml = (text: string) =>
+  text.replace(/[&<>"]/g, (character) => `&#${character.charCodeAt(0)};`);
+
+const thumbnail = async ({ file }: SavedPhoto) =>
+  // Phone photos with minor defects still display fine.
+  sharp(await file.arrayBuffer(), { failOn: "none" })
+    // Phones store the rotation separately.
+    .rotate()
+    .resize({
+      width: 800,
+      height: 800,
+      fit: "inside",
+      withoutEnlargement: true,
+    })
+    // JPEG has no transparency.
+    .flatten({ background: "white" })
+    .jpeg()
+    .toBuffer();
+
+const photoHtml = ({ field, path }: SavedPhoto, index: number) => `
+  <p>${bookingText.fr[field]}</p>
+  <a href="${PHOTO_URL}/${path}"><img src="cid:photo-${index}" style="max-width: 100%"></a>`;
+
+export const notifyRatboi = async (booking: Booking, photos: SavedPhoto[]) =>
   send({
     to: RATBOI,
     replyTo: booking.email,
@@ -61,10 +81,17 @@ export const notifyRatboi = (booking: Booking, photos: string[]) =>
     ]
       .filter(Boolean)
       .join(" · "),
-    text: [
-      summary(booking, "fr"),
-      ...photos.map((photo) => `${PHOTO_URL}/${photo}`),
-    ].join("\n\n"),
+    html: `
+      <div style="white-space: pre-line">${escapeHtml(summary(booking, "fr"))}</div>
+      ${photos.map(photoHtml).join("")}`,
+    attachments: await Promise.all(
+      photos.map(async (photo, index) => ({
+        cid: `photo-${index}`,
+        filename: `${photo.field}.jpg`,
+        content: await thumbnail(photo),
+        contentDisposition: "inline" as const,
+      })),
+    ),
   });
 
 // No photo links: a mistyped address would hand them to a stranger.
