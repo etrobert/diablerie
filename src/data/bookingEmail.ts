@@ -60,7 +60,9 @@ export const notifyRatboi = (booking: Booking, photos: string[]) =>
       booking.placement,
       booking.size,
       booking.firstName,
-    ].join(" · "),
+    ]
+      .filter(Boolean)
+      .join(" · "),
     text: [
       summary(booking, "fr"),
       ...photos.map((photo) => `${PHOTO_URL}/${photo}`),
